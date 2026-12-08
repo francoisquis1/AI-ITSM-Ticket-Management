@@ -1,0 +1,21 @@
+# Credenciales y configuraciones locales
+config.php
+config.local.php
+.env
+.env.*
+!.env.example
+
+# Dependencias y temporales
+vendor/
+node_modules/
+*.log
+*.tmp
+
+# Copias de seguridad
+*.zip
+*.bak
+*.old
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

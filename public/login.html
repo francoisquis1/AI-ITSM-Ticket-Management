@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mesa de Ayuda · Ingresar</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/tema.js"></script>
+</head>
+<body class="login">
+  <main class="login-card">
+    <h1>Mesa de Ayuda</h1>
+    <p class="sub">Ingresa para reportar fallas y hacer seguimiento a tus solicitudes.</p>
+
+    <div id="loginError" class="login-error hidden" role="alert"></div>
+
+    <form id="formLogin" autocomplete="on" novalidate>
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" type="text" autocomplete="username" maxlength="60" placeholder="Tu nombre o usuario" required autofocus>
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <div class="pass-fila">
+          <input id="clave" name="clave" type="password" autocomplete="current-password" maxlength="100" required>
+          <button type="button" class="btn" id="verClave" aria-label="Mostrar contraseña">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="btn primario" id="btnIngresar">Ingresar</button>
+    </form>
+
+    <div id="bloqueEasy" class="hidden">
+      <a class="btn primario login-ms" id="btnMicrosoft" href="/.auth/login/aad?post_login_redirect_uri=/">Ingresar con mi cuenta de Microsoft</a>
+    </div>
+    <p class="login-pie">Tus consultas se registran para dar seguimiento a tus tickets. <button type="button" id="btnTema" class="link-btn">Cambiar tema</button></p>
+  </main>
+  <script src="assets/comun.js"></script>
+  <script src="assets/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefijo":          { "value": "mesaayuda" },
+    "skuPlan":          { "value": "B1" },
+    "dbSku":            { "value": "Standard_B1ms" },
+    "dbAdminUser":      { "value": "mesaadmin" },
+    "dbAdminPassword":  { "value": "CAMBIA-ESTA-CLAVE-LARGA-1A" },
+    "geminiApiKeys":    { "value": "PEGA_CLAVE_1,PEGA_CLAVE_2" },
+    "claveUsuario":     { "value": "CLAVE-PARA-USUARIOS" },
+    "claveAnalista":    { "value": "OTRA-CLAVE-PARA-ANALISTAS" },
+    "sedesValidas":     { "value": "Lima,Lambayeque,Chiclayo,Piura" },
+    "correoDominios":   { "value": "empresa.com" },
+    "redPrivada":       { "value": false },
+    "entraClientId":    { "value": "" },
+    "entraClientSecret":{ "value": "" }
+  }
+}

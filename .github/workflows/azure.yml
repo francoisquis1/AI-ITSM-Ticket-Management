@@ -1,0 +1,76 @@
+# ============================================================
+# CI/CD: en cada push a main prueba el código, construye la imagen en Azure Container Registry y la despliega.
+# Autenticación SIN secretos de larga duración (OIDC / federated credentials). Configuración en AZURE.md (sección CI/CD).
+#   Secrets del repositorio:  AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
+#   Variables del repositorio: RESOURCE_GROUP, ACR_NAME, WEBAPP_NAME   (salidas de infra/main.bicep)
+# ============================================================
+name: Probar y desplegar en Azure
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # para el login con OIDC
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, pdo_mysql, curl
+      - name: Sintaxis de PHP
+        run: |
+          for f in config.php api/*.php scripts/*.php tests/*.php; do php -l "$f" > /dev/null || exit 1; done
+      - name: Pruebas de la lógica de agentes
+        run: php tests/probar_agentes.php
+      - name: Pruebas de validaciones
+        run: php tests/probar_validaciones.php
+      - name: Sintaxis de JavaScript
+        run: for f in public/assets/*.js; do node --check "$f" || exit 1; done
+      - name: Plantilla Bicep válida
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null
+
+  desplegar:
+    needs: pruebas
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: produccion          # permite exigir aprobación manual antes de desplegar
+    concurrency: despliegue-produccion
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Construir la imagen en Azure Container Registry
+        run: |
+          az acr build -r "${{ vars.ACR_NAME }}" \
+            -t "mesa-ayuda:${{ github.sha }}" -t "mesa-ayuda:latest" .
+
+      - name: Desplegar la imagen en App Service
+        run: |
+          az webapp config container set -g "${{ vars.RESOURCE_GROUP }}" -n "${{ vars.WEBAPP_NAME }}" \
+            -i "${{ vars.ACR_NAME }}.azurecr.io/mesa-ayuda:${{ github.sha }}" \
+            -r "https://${{ vars.ACR_NAME }}.azurecr.io"
+          az webapp restart -g "${{ vars.RESOURCE_GROUP }}" -n "${{ vars.WEBAPP_NAME }}"
+
+      - name: Verificar que el sitio responde
+        run: |
+          URL="https://${{ vars.WEBAPP_NAME }}.azurewebsites.net/api/salud.php"
+          for i in $(seq 1 30); do
+            CODIGO=$(curl -s -o /dev/null -w '%{http_code}' "$URL" || true)
+            [ "$CODIGO" = "200" ] && { echo "OK ($URL)"; exit 0; }
+            echo "intento $i/30: HTTP $CODIGO"; sleep 10
+          done
+          echo "El sitio no respondió tras el despliegue"; exit 1

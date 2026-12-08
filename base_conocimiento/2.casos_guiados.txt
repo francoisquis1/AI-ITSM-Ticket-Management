@@ -1,0 +1,359 @@
+# ============================================================================
+# BASE DE CONOCIMIENTO - 10 CASOS CON GUION PASO A PASO
+# El orden de la atención es siempre el mismo:
+#   1) Se identifica el caso.
+#   2) El servidor lleva el GUION: un paso por mensaje, validando cada respuesta (sí / no).
+#   3) El TICKET es lo último que se entrega:
+#        - Si el problema se solucionó -> ticket de registro (queda como resuelto).
+#        - Si no se solucionó o no pudo completar un paso (2 "no" seguidos) -> ticket derivado
+#          con MENSAJE_TICKET, que indica área, tiempo estimado y qué procede.
+# Los 10 casos son ACCION: GUIAR_Y_ESCALAR + MODO: PASO_A_PASO (ninguno crea ticket de entrada).
+# Cada campo va en UNA sola línea. Los pasos y listas se separan con " | ".
+# VALIDA_PASOS y AYUDA_PASOS: una por paso, menos el último (usa PREGUNTA_FINAL).
+# Ver _7.plantilla_casos.txt para el detalle de cada campo.
+# ============================================================================
+----------------------------------------
+CASO_ID: caso_22_impresora_no_imprime
+ETIQUETAS: impresora / no imprime / cola de impresión / documento atascado / impresión pendiente / se quedó imprimiendo / imprimir / no sale la hoja
+AREA: SOPORTE DE EQUIPOS
+SINTOMA: El usuario dice que la impresora no imprime o que su documento se queda en la cola: "no me imprime", "mi documento se quedó pendiente", "la impresora no responde", "mandé a imprimir y no sale nada". NO aplica a impresora con daño físico (otro caso) ni a pedir instalar una impresora nueva.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, n_inventario, n_serie, activo_claro
+DIAGNOSTICO_TICKET: usuario realizó las pruebas previas (revisar papel y conexión, cancelar la cola de impresión y reiniciar la impresora) y la impresora sigue sin imprimir - SE DERIVA A SOPORTE N2
+AREA_DESTINO: SOPORTE N2
+NIVEL_SOPORTE: N2
+CATEGORIA_TICKET: IMPRESORA - NO IMPRIME
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 día hábil
+SOLUCION_INTRO: Vamos a destrabar la impresión. Prueba esto en orden:
+SOLUCION_PASOS: Verifica que la impresora esté encendida, con papel y sin luces de error ni papel atascado | Revisa que el cable USB o la conexión de red de la impresora estén firmes | Presiona la tecla Windows, busca "Impresoras y escáneres" y ábrelo | Selecciona tu impresora, pulsa "Abrir cola de impresión" y, en el menú "Impresora", elige "Cancelar todos los documentos" | Apaga la impresora, espera 30 segundos y vuelve a encenderla | Envía a imprimir una página de prueba o tu documento de nuevo
+VALIDA_PASOS: ¿La impresora está encendida, con papel y sin luces de error ni papel atascado? (sí / no) | ¿El cable USB o la conexión de red están firmes? (sí / no) | ¿Lograste abrir "Impresoras y escáneres"? (sí / no) | ¿Cancelaste todos los documentos de la cola de impresión? (sí / no) | ¿Ya volviste a encender la impresora? (sí / no)
+AYUDA_PASOS: Si hay una luz de error o papel atascado, retira el papel con cuidado y cierra bien las tapas; si no tiene papel, cárgalo y enciéndela. | Desconecta y vuelve a conectar el cable USB o de red hasta que quede firme; si es por Wi-Fi, revisa que la impresora esté en la misma red. | Presiona la tecla Windows, escribe "Impresoras" y elige "Impresoras y escáneres" en los resultados. | Dentro de la cola abre el menú "Impresora" (arriba a la izquierda), elige "Cancelar todos los documentos" y confirma con "Sí". | Usa el botón de encendido de la impresora; si no responde, desconecta el cable de corriente 30 segundos y vuelve a enchufarlo.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya imprime? (sí / no)
+MENSAJE_RESUELTO: ¡Qué bueno que ya imprime! Si vuelve a pasar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará la impresora y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: impres|imprim
+PALABRAS_FALLA: no imprim|no me imprim|no sale|no saca|atasc|cola|pendiente|no responde|no funciona|no anda|no quiere
+----------------------------------------
+CASO_ID: caso_23_outlook_bandeja_salida
+ETIQUETAS: outlook / correo no se envía / bandeja de salida / mensajes atascados / no puedo enviar correos / mail pendiente de envío / trabajar sin conexión
+AREA: SOPORTE DE APLICACIONES
+SINTOMA: El usuario dice que sus correos no salen y se quedan en la Bandeja de salida de Outlook: "mis correos se quedan en bandeja de salida", "no puedo enviar mails", "Outlook no envía". NO aplica a correos que no llegan (recepción) ni a cuenta bloqueada.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las pruebas previas (verificar internet y modo sin conexión, revisar adjuntos pesados, reiniciar Outlook y reenviar) y los correos siguen en la Bandeja de salida - SE DERIVA A SOPORTE N3
+AREA_DESTINO: SOPORTE N3
+NIVEL_SOPORTE: N3
+CATEGORIA_TICKET: CORREO - BANDEJA DE SALIDA
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 día hábil
+SOLUCION_INTRO: Seguro es algo rápido de arreglar. Sigue estos pasos:
+SOLUCION_PASOS: Confirma que tienes internet abriendo cualquier página web | En Outlook, ve a la pestaña "Enviar y recibir" y revisa que "Trabajar sin conexión" NO esté resaltado (si lo está, haz clic para desactivarlo) | Abre el mensaje atascado en la "Bandeja de salida" y, si tiene adjuntos muy pesados (más de 20 MB), quítalos o compártelos por OneDrive | Cierra Outlook por completo y ábrelo de nuevo | Presiona F9 (Enviar y recibir todo) y revisa que la Bandeja de salida quede vacía
+VALIDA_PASOS: ¿Abre correctamente la página web que probaste? (sí / no) | ¿Ya tienes desactivado "Trabajar sin conexión"? (sí / no) | ¿Revisaste el mensaje atascado y quitaste los adjuntos muy pesados, si tenía? (sí / no) | ¿Ya volviste a abrir Outlook? (sí / no)
+AYUDA_PASOS: Si no abre ninguna página, revisa tu conexión Wi-Fi o el cable de red: sin internet Outlook no puede enviar. | En la pestaña "Enviar y recibir" busca el botón "Trabajar sin conexión" (a la derecha); si se ve resaltado, haz clic una vez para desactivarlo. | Haz doble clic en el mensaje de la "Bandeja de salida" para abrirlo; si tiene adjuntos pesados, elimínalos y compártelos por OneDrive. | Cierra la ventana de Outlook y verifica en el Administrador de tareas (Ctrl + Mayús + Esc) que no siga abierto; luego ábrelo de nuevo.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya salieron tus correos? (sí / no)
+MENSAJE_RESUELTO: ¡Perfecto, ya salieron tus correos! Si vuelve a pasar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Soporte N3 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará tu cuenta de correo y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: outlook|correo|mail|correos
+PALABRAS_FALLA: bandeja de salida|no envia|no se envia|no puedo enviar|no enviar|no se van|no salen|no sale|atascad
+----------------------------------------
+CASO_ID: caso_24_teams_camara_microfono
+ETIQUETAS: teams / cámara no funciona / micrófono no funciona / no me escuchan / no me ven / reunión virtual / videollamada / zoom / meet / no detecta la cámara
+AREA: SOPORTE DE EQUIPOS
+SINTOMA: El usuario dice que en Teams (o Zoom/Meet) la cámara o el micrófono no funcionan: "no me escuchan en la reunión", "no sale mi cámara", "Teams no detecta mi micrófono". NO aplica si no se escucha nada en todo el equipo (caso de sonido) ni a audífonos Bluetooth que no vinculan.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, n_inventario, n_serie, aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las pruebas previas (reiniciar Teams, elegir dispositivos, revisar permisos de privacidad y reconectar el dispositivo) y la cámara o el micrófono siguen sin funcionar - SE DERIVA A SOPORTE N2
+AREA_DESTINO: SOPORTE N2
+NIVEL_SOPORTE: N2
+CATEGORIA_TICKET: TEAMS - CAMARA O MICROFONO
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 día hábil
+SOLUCION_INTRO: Revisemos tu cámara y micrófono paso a paso:
+SOLUCION_PASOS: Cierra Teams por completo y ábrelo de nuevo | En Teams, haz clic en los 3 puntos (⋯) > Configuración > Dispositivos y elige tu micrófono y tu cámara correctos | Cierra cualquier otra aplicación que pueda estar usando la cámara o el micrófono (Zoom, Meet, la app Cámara de Windows) | Abre Configuración de Windows > Privacidad y seguridad > Cámara (y luego Micrófono) y activa "Permitir que las aplicaciones accedan" | Si usas audífonos o cámara USB, desconéctalos, conéctalos en otro puerto y vuelve a probar
+VALIDA_PASOS: ¿Ya cerraste y volviste a abrir Teams? (sí / no) | ¿Elegiste tu micrófono y tu cámara correctos en Dispositivos? (sí / no) | ¿Cerraste las otras aplicaciones que podían estar usando la cámara o el micrófono? (sí / no) | ¿Activaste los permisos de cámara y micrófono en Windows? (sí / no)
+AYUDA_PASOS: Cierra Teams también desde los íconos ocultos junto al reloj (clic derecho > Salir) y ábrelo de nuevo. | En Teams haz clic en los 3 puntos (⋯) junto a tu foto, entra a Configuración > Dispositivos y abre las listas de micrófono y cámara para elegir los de tu equipo. | Revisa que no estén abiertas Zoom, Meet ni la app Cámara de Windows; ciérralas desde la barra de tareas. | Presiona la tecla Windows, escribe "Configuración de privacidad de la cámara" y activa "Permitir que las aplicaciones accedan a tu cámara"; haz lo mismo con el micrófono.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya funcionan tu cámara y tu micrófono? (sí / no)
+MENSAJE_RESUELTO: ¡Genial, ya funcionan! Si vuelve a pasar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará tu cámara o micrófono y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: teams|zoom|meet|reunion|videollamada|camara|microfono
+PALABRAS_FALLA: no funciona|no detecta|no se escucha|no me escuchan|no me oyen|no se oye|no me ven|no sale|no se ve|no enciende|no prende
+----------------------------------------
+CASO_ID: caso_25_vpn_no_conecta
+ETIQUETAS: vpn / no conecta la vpn / acceso remoto / trabajo remoto / teletrabajo / se desconecta la vpn / error de vpn / no puedo conectarme a la red de la empresa
+AREA: REDES Y COMUNICACIONES
+SINTOMA: El usuario dice que no logra conectarse a la VPN o que se corta: "la VPN no conecta", "me da error al conectar la VPN", "no puedo trabajar desde casa, no entra la VPN". NO aplica si no tiene internet en general (otros casos de red) ni a cuenta bloqueada.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, ip, aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las pruebas previas (verificar internet, reiniciar el cliente VPN, revisar credenciales, cambiar de red y reiniciar el equipo) y la VPN sigue sin conectar - SE DERIVA A REDES Y COMUNICACIONES
+AREA_DESTINO: REDES Y COMUNICACIONES
+NIVEL_SOPORTE: N3
+CATEGORIA_TICKET: VPN - NO CONECTA
+PRIORIDAD_TICKET: Alta
+TIEMPO_ESTIMADO: 2 a 4 horas
+SOLUCION_INTRO: Vamos a reconectar tu VPN. Prueba esto en orden:
+SOLUCION_PASOS: Confirma que tienes internet abriendo cualquier página web | Cierra por completo el cliente VPN (también desde los íconos ocultos junto al reloj) y ábrelo de nuevo | Verifica que tu usuario y contraseña estén bien escritos, con Bloq Mayús apagado | Desconéctate de tu red Wi-Fi y vuelve a conectarte (o prueba con otra red, como el internet de tu celular) y reintenta la VPN | Reinicia tu equipo e intenta conectar otra vez
+VALIDA_PASOS: ¿Abre correctamente una página web? (sí / no) | ¿Ya cerraste por completo el cliente VPN y lo volviste a abrir? (sí / no) | ¿Revisaste que tu usuario y contraseña estén bien escritos, con Bloq Mayús apagado? (sí / no) | ¿Probaste reconectar tu Wi-Fi o usar otra red y reintentaste la VPN? (sí / no)
+AYUDA_PASOS: Si no abre ninguna página, primero recupera tu internet (revisa el Wi-Fi o el cable): la VPN necesita conexión para funcionar. | Haz clic derecho sobre el ícono de la VPN junto al reloj (si no lo ves, despliega los íconos ocultos con la flecha ^), elige Salir y ábrela otra vez. | Escribe tu usuario y contraseña con calma y comprueba que la luz de Bloq Mayús esté apagada; si no recuerdas tu contraseña, escribe *ticket* y lo derivamos. | Apaga y vuelve a activar el Wi-Fi, o conéctate al internet de tu celular, e intenta conectar la VPN otra vez.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya conectó la VPN? (sí / no)
+MENSAJE_RESUELTO: ¡Excelente, ya estás conectado! Si vuelve a fallar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Redes y Comunicaciones (tiempo estimado: 2 a 4 horas). Qué procede: se atenderá con prioridad alta y un analista se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: vpn|acceso remoto|trabajo remoto|teletrabajo
+PALABRAS_FALLA: no conecta|no se conecta|no puedo conectar|no conect|no entra|error|se desconecta|se corta
+----------------------------------------
+CASO_ID: caso_26_disco_lleno
+ETIQUETAS: disco lleno / sin espacio / poco espacio en disco / almacenamiento lleno / no hay espacio / liberar espacio / el equipo dice que no hay espacio
+AREA: SOPORTE DE EQUIPOS
+SINTOMA: El usuario dice que su equipo se quedó sin espacio: "mi disco está lleno", "me sale que no hay espacio para guardar", "necesito liberar espacio". NO aplica a equipo lento sin mensaje de espacio (otro caso) ni a pedir más almacenamiento en la nube.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: REQUERIMIENTO
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, n_inventario, n_serie, activo_claro
+DIAGNOSTICO_TICKET: usuario realizó la limpieza básica (vaciar papelera, archivos temporales y descargas) y el equipo sigue con poco espacio - SE DERIVA A SOPORTE N2
+AREA_DESTINO: SOPORTE N2
+NIVEL_SOPORTE: N2
+CATEGORIA_TICKET: EQUIPO - DISCO LLENO
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 a 2 días hábiles
+SOLUCION_INTRO: Vamos a liberar espacio sin perder tus archivos importantes:
+SOLUCION_PASOS: Vacía la papelera de reciclaje (clic derecho sobre su ícono > "Vaciar Papelera de reciclaje") | Abre Configuración > Sistema > Almacenamiento y espera a que termine de analizar | Entra en "Archivos temporales", marca los archivos temporales y pulsa "Quitar archivos" (no marques "Descargas" si aún necesitas esos archivos) | Revisa tu carpeta Descargas y elimina o mueve a OneDrive lo que ya no uses | Reinicia el equipo y revisa cuánto espacio libre quedó
+VALIDA_PASOS: ¿Ya vaciaste la papelera de reciclaje? (sí / no) | ¿Ya abriste Configuración > Sistema > Almacenamiento y terminó de analizar? (sí / no) | ¿Quitaste los archivos temporales? (sí / no) | ¿Revisaste tu carpeta Descargas y eliminaste o moviste lo que ya no usas? (sí / no)
+AYUDA_PASOS: Haz clic derecho sobre el ícono de la Papelera en el escritorio, elige "Vaciar Papelera de reciclaje" y confirma con "Sí". | Presiona la tecla Windows, escribe "Almacenamiento" y ábrelo; espera unos segundos a que termine de analizar. | Dentro de Almacenamiento entra a "Archivos temporales", marca solo los temporales (no marques Descargas si aún los necesitas) y pulsa "Quitar archivos". | Abre el Explorador de archivos > Descargas y ordena por tamaño para ver primero lo más pesado.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya tienes espacio libre? (sí / no)
+MENSAJE_RESUELTO: ¡Qué bien, ya tienes espacio! Si necesitas algo más, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Soporte N2 (tiempo estimado: 1 a 2 días hábiles). Qué procede: un analista evaluará la limpieza o ampliación de espacio y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: disco|almacenamiento|espacio
+PALABRAS_FALLA: lleno|sin espacio|poco espacio|se lleno|no hay espacio
+# ============================ B) SE DERIVAN (ticket directo) ============================
+----------------------------------------
+CASO_ID: caso_27_solicitud_equipo_prestamo
+ETIQUETAS: solicitar laptop / préstamo de equipo / equipo temporal / necesito un proyector / equipo de reemplazo / solicitar monitor / pedir equipo
+AREA: SOPORTE DE EQUIPOS
+SINTOMA: El usuario solicita un equipo o periférico nuevo, prestado o de reemplazo: "necesito una laptop para una capacitación", "quiero pedir un proyector prestado", "me pueden prestar un monitor". NO aplica a equipos dañados, robados o perdidos (otros casos).
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: REQUERIMIENTO
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las validaciones previas (definir equipo y motivo, confirmar fechas, contar con autorización de su jefe y revisar si hay equipo disponible en su área) y aún necesita el equipo - SE DERIVA A SOPORTE N2
+AREA_DESTINO: SOPORTE N2
+NIVEL_SOPORTE: N2
+CATEGORIA_TICKET: EQUIPO - SOLICITUD O PRESTAMO
+PRIORIDAD_TICKET: Baja
+TIEMPO_ESTIMADO: 2 a 3 días hábiles
+AVISO_INICIAL: Con gusto te ayudo. Antes de generar la solicitud validemos unos puntos para que salga completa.
+SOLUCION_INTRO: Sigue estos pasos en orden:
+SOLUCION_PASOS: Define qué equipo necesitas (laptop, monitor, proyector u otro) y para qué actividad lo usarás | Anota la fecha en que lo necesitas y, si es préstamo, la fecha en que lo devolverás | Confirma que tu jefe inmediato autoriza la solicitud | Pregunta en tu área si hay un equipo disponible que puedas usar mientras tanto
+VALIDA_PASOS: ¿Ya tienes claro qué equipo necesitas y para qué? (sí / no) | ¿Ya anotaste las fechas de uso y de devolución? (sí / no) | ¿Tu jefe inmediato ya autorizó la solicitud? (sí / no)
+AYUDA_PASOS: Descríbelo con el uso, por ejemplo "laptop para una capacitación de 3 días" o "proyector para una reunión con clientes". | Indica el día de inicio y, si es temporal, el día de devolución; si no es temporal, basta con la fecha en que lo necesitas. | Pídele a tu jefe inmediato su visto bueno por correo o mensaje; sin esa aprobación el equipo no se puede asignar.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya conseguiste un equipo en tu área y no necesitas la solicitud? (sí / no)
+MENSAJE_RESUELTO: ¡Perfecto, qué bueno que conseguiste el equipo! Si necesitas algo más, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como aún necesitas el equipo, generé tu solicitud: **{ticket}**. Se derivó a Soporte N2 (tiempo estimado: 2 a 3 días hábiles). Qué procede: un analista revisará la disponibilidad y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: laptop|proyector|monitor|computadora
+PALABRAS_FALLA: prestar|prestado|prestamo|solicitar|solicito|reemplazo|pedir|quiero un|necesito un|necesito una
+----------------------------------------
+CASO_ID: caso_28_contrasena_olvidada
+ETIQUETAS: olvidé mi contraseña / restablecer contraseña / resetear clave / cambiar contraseña / contraseña vencida / contraseña expirada / no recuerdo mi clave
+AREA: GESTION DE ACCESOS
+SINTOMA: El usuario no recuerda su contraseña o está vencida y necesita restablecerla: "olvidé mi contraseña", "me pide cambiar la clave y no puedo", "mi contraseña expiró". NO aplica a cuenta bloqueada por intentos fallidos (otro caso).
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: REQUERIMIENTO
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las validaciones previas (usuario correcto, Bloq Mayús, cambio de contraseña con Ctrl + Alt + Supr y reintento desde otro equipo) y no logra ingresar - SE DERIVA A GESTION DE ACCESOS PARA RESTABLECER LA CONTRASEÑA
+AREA_DESTINO: GESTION DE ACCESOS
+NIVEL_SOPORTE: N3
+CATEGORIA_TICKET: ACCESOS - RESTABLECER CONTRASEÑA
+PRIORIDAD_TICKET: Alta
+TIEMPO_ESTIMADO: 10 a 15 minutos
+AVISO_INICIAL: Por seguridad, no compartas tu contraseña con nadie, ni siquiera conmigo ni con soporte.
+SOLUCION_INTRO: Primero descartemos lo más común. Sigue estos pasos en orden:
+SOLUCION_PASOS: Confirma que estás escribiendo bien tu usuario o código de acceso | Apaga Bloq Mayús y escribe tu contraseña despacio (usa el ícono del ojo para ver lo que escribes) | Si te avisa que tu contraseña venció y recuerdas la anterior, presiona Ctrl + Alt + Supr y elige "Cambiar una contraseña" | Prueba ingresar desde otro equipo o desde una ventana nueva del navegador
+VALIDA_PASOS: ¿Tu usuario o código está bien escrito? (sí / no) | ¿Probaste con Bloq Mayús apagado y viendo lo que escribes? (sí / no) | ¿Pudiste cambiar tu contraseña con Ctrl + Alt + Supr? (sí / no)
+AYUDA_PASOS: Revisa que no haya espacios al inicio o al final y que sea el mismo usuario con el que ingresas siempre. | Comprueba que la luz de Bloq Mayús esté apagada y pulsa el ícono del ojo para ver lo que escribes. | Ese cambio solo funciona si recuerdas la contraseña actual o anterior; si no la recuerdas, escribe *ticket* y lo derivamos de inmediato.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya lograste ingresar? (sí / no)
+MENSAJE_RESUELTO: ¡Excelente, ya ingresaste! Si vuelve a pasar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró ingresar, generé tu ticket: **{ticket}**. Se derivó a Gestión de Accesos con prioridad alta (tiempo estimado: 10 a 15 minutos). Qué procede: el área de accesos restablecerá tu contraseña y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: contrasena|clave|password
+PALABRAS_FALLA: olvide|no recuerdo|vencid|expir|restablecer|resetear|cambiar
+----------------------------------------
+CASO_ID: caso_29_punto_de_red
+ETIQUETAS: punto de red / no hay punto de red / necesito un punto de red / cable de red / red cableada / puesto nuevo sin red / mover mi puesto
+AREA: REDES Y COMUNICACIONES
+SINTOMA: El usuario necesita un punto de red nuevo, o reubicar uno, para un puesto o una oficina: "mi escritorio nuevo no tiene punto de red", "necesito instalar un punto de red", "me cambiaron de lugar y no hay red". NO aplica a problemas de Wi-Fi ni a falta de internet en un equipo que ya tenía conexión.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: REQUERIMIENTO
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: ip, hostname
+DIAGNOSTICO_TICKET: usuario realizó las validaciones previas (ubicar la toma de red, probar con un cable que funciona, probar otra toma libre y reiniciar el equipo) y sigue sin red cableada en su puesto - SE DERIVA A REDES Y COMUNICACIONES
+AREA_DESTINO: REDES Y COMUNICACIONES
+NIVEL_SOPORTE: N3
+CATEGORIA_TICKET: REDES - PUNTO DE RED
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 3 a 5 días hábiles
+AVISO_INICIAL: Entendido. Ten a la mano el piso y la ubicación exacta de tu puesto por si hay que generar el ticket.
+SOLUCION_INTRO: Primero validemos tu puesto. Sigue estos pasos en orden:
+SOLUCION_PASOS: Revisa si en tu puesto hay una toma de red (una placa con un puerto cuadrado) en la pared, el piso o el mueble | Conecta tu equipo a esa toma con un cable de red que sepas que funciona y mira si se enciende la luz del puerto | Si no hay toma o no da señal, prueba con otra toma cercana que esté libre (por ejemplo, la de un puesto desocupado) | Reinicia tu equipo con el cable conectado y revisa si aparece la conexión de red
+VALIDA_PASOS: ¿Hay una toma de red en tu puesto? (sí / no) | ¿Conectaste un cable que funciona y se encendió la luz del puerto? (sí / no) | ¿Probaste con otra toma cercana que esté libre? (sí / no)
+AYUDA_PASOS: Revisa debajo del escritorio, en la pared cercana o en el piso; la toma suele tener un puerto cuadrado, a veces con una etiqueta numerada. | Prueba con otro cable de red (por ejemplo, el de un compañero) y conéctalo bien hasta escuchar el clic. | Pide permiso para usar un puesto libre cercano y conecta tu equipo a su toma solo para probar.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya tienes conexión de red en tu puesto? (sí / no)
+MENSAJE_RESUELTO: ¡Qué bien, ya tienes red! Si necesitas algo más, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como tu puesto sigue sin red cableada, generé tu solicitud: **{ticket}**. Se derivó a Redes y Comunicaciones (tiempo estimado: 3 a 5 días hábiles). Qué procede: un analista validará la ubicación y programará la revisión o instalación del punto, y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: punto de red|toma de red|red cableada|cable de red
+PALABRAS_FALLA: no hay|necesito|sin red|no tiene|instalar|mover|reubicar|no funciona
+----------------------------------------
+CASO_ID: caso_30_carpeta_compartida
+ETIQUETAS: carpeta compartida / acceso a carpeta de red / permisos de carpeta / unidad compartida / sharepoint / no puedo entrar a la carpeta / acceso denegado a carpeta
+AREA: GESTION DE ACCESOS
+SINTOMA: El usuario necesita acceso a una carpeta compartida, unidad de red o sitio de SharePoint, o le sale "acceso denegado" en una carpeta: "necesito permiso para la carpeta de contabilidad", "no puedo abrir la unidad compartida". NO aplica a permisos en sistemas internos de PDV SUR (otro caso) ni a cuenta bloqueada.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: REQUERIMIENTO
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las validaciones previas (verificar ruta o enlace, reintentar con su cuenta corporativa, cerrar sesión y confirmar la autorización con el responsable) y sigue sin acceso - SE DERIVA A GESTION DE ACCESOS (requiere aprobación del dueño de la carpeta)
+AREA_DESTINO: GESTION DE ACCESOS
+NIVEL_SOPORTE: N3
+CATEGORIA_TICKET: ACCESOS - CARPETA COMPARTIDA
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 a 2 días hábiles
+AVISO_INICIAL: Claro. Ten a la mano la ruta o el nombre de la carpeta y quién es su responsable (quien aprueba el acceso).
+SOLUCION_INTRO: Validemos primero el acceso. Sigue estos pasos en orden:
+SOLUCION_PASOS: Verifica la ruta o el enlace exacto de la carpeta (pídelo a un compañero que sí entre, si no lo tienes) | Intenta abrirla de nuevo pegando la ruta en el Explorador de archivos, o abriendo el enlace con tu cuenta corporativa | Cierra sesión en Windows (o en el navegador) y vuelve a ingresar para actualizar tus permisos | Confirma con el responsable de la carpeta que ya autorizó tu acceso
+VALIDA_PASOS: ¿Tienes la ruta o el enlace correcto de la carpeta? (sí / no) | ¿Probaste abrirla de nuevo con tu cuenta corporativa? (sí / no) | ¿Cerraste sesión y volviste a ingresar? (sí / no)
+AYUDA_PASOS: Pide a un compañero que sí tenga acceso que te envíe la ruta o el enlace completo de la carpeta. | Copia la ruta, pégala en la barra del Explorador de archivos y presiona Enter; en SharePoint, entra con tu correo corporativo. | Cierra sesión desde el menú Inicio (tu usuario > Cerrar sesión), vuelve a ingresar y prueba otra vez.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya puedes abrir la carpeta? (sí / no)
+MENSAJE_RESUELTO: ¡Genial, ya tienes acceso! Si necesitas algo más, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como aún no tienes acceso, generé tu solicitud: **{ticket}**. Se derivó a Gestión de Accesos (tiempo estimado: 1 a 2 días hábiles). Qué procede: el área validará la aprobación del responsable de la carpeta, te asignará el permiso y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: carpeta|sharepoint|unidad compartida|unidad de red
+PALABRAS_FALLA: acceso denegado|no puedo|no me deja|necesito permiso|permiso|no abre|sin acceso
+----------------------------------------
+CASO_ID: caso_31_telefono_anexo
+ETIQUETAS: teléfono fijo / anexo / telefonía / teléfono IP / no tiene tono / no tengo anexo / asignar anexo / mover teléfono / llamadas
+AREA: REDES Y COMUNICACIONES
+SINTOMA: El usuario tiene un problema o solicitud con su teléfono fijo o anexo: "mi teléfono no tiene tono", "necesito un anexo para mi puesto", "no puedo hacer llamadas desde mi teléfono de escritorio". NO aplica a celulares corporativos perdidos (otro caso) ni a audio dentro de Teams.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: ip, n_inventario, n_serie
+DIAGNOSTICO_TICKET: usuario realizó las validaciones previas (revisar cables, comprobar pantalla y tono, reiniciar el teléfono y probar una llamada interna) y el teléfono sigue sin funcionar - SE DERIVA A REDES Y COMUNICACIONES
+AREA_DESTINO: REDES Y COMUNICACIONES
+NIVEL_SOPORTE: N3
+CATEGORIA_TICKET: TELEFONIA - ANEXO O TELEFONO FIJO
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 a 2 días hábiles
+SOLUCION_INTRO: Revisemos tu teléfono paso a paso. Si lo que necesitas es un anexo nuevo o mover el teléfono, escribe *ticket* y lo derivamos de inmediato.
+SOLUCION_PASOS: Revisa que el cable del teléfono esté firme en el teléfono y en la toma de la pared, y que el cable de corriente (si lo usa) esté enchufado | Levanta el auricular y mira si la pantalla del teléfono está encendida | Desconecta el teléfono (cable de red o de corriente) por 30 segundos y vuelve a conectarlo | Espera 1 o 2 minutos a que termine de iniciar y prueba llamar a otro anexo interno
+VALIDA_PASOS: ¿Los cables están firmes en el teléfono y en la pared? (sí / no) | ¿La pantalla del teléfono está encendida? (sí / no) | ¿Ya volviste a conectar el teléfono? (sí / no)
+AYUDA_PASOS: Desconecta y vuelve a conectar cada cable hasta escuchar el clic; verifica que no estén doblados o dañados. | Si la pantalla está apagada, revisa el cable de corriente o de red; si sigue apagada, anótalo para el ticket. | Espera a que el teléfono termine de encender por completo antes de probar.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya tienes tono y puedes llamar? (sí / no)
+MENSAJE_RESUELTO: ¡Perfecto, ya funciona tu teléfono! Si vuelve a fallar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como el teléfono sigue sin funcionar, generé tu ticket: **{ticket}**. Se derivó a Redes y Comunicaciones (tiempo estimado: 1 a 2 días hábiles). Qué procede: un analista revisará la línea o el anexo y se comunicará contigo por el anexo alterno o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: telefono fijo|telefono de escritorio|telefono ip|anexo|auricular
+PALABRAS_FALLA: no tiene tono|no funciona|no puedo|no llama|sin tono|necesito|no suena
+
+----------------------------------------
+CASO_ID: caso_32_reparar_aplicacion
+ETIQUETAS: excel no abre / word se cierra / reparar office / reparar aplicación / restablecer aplicación / programa se cuelga / aplicativo con error / excel no responde
+AREA: SOPORTE DE APLICACIONES
+SINTOMA: El usuario dice que Excel u otra aplicación instalada no abre, se cierra sola, se congela o da error: "mi Excel no abre", "Word se cierra solo", "el programa no responde". NO aplica a correos en la Bandeja de salida, a cámara o micrófono en Teams, a equipo lento en general ni a pedir instalar un programa nuevo.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las pruebas previas (cerrar la aplicación, repararla y restablecerla desde Configuración si estaba disponible, y reiniciar el equipo) y la aplicación sigue fallando - SE DERIVA A SOPORTE N2
+AREA_DESTINO: SOPORTE N2
+NIVEL_SOPORTE: N2
+CATEGORIA_TICKET: APLICACION - FALLA O NO ABRE
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 día hábil
+AVISO_INICIAL: Antes de empezar, guarda tu trabajo. El botón "Restablecer" puede borrar la configuración y los datos guardados dentro de la aplicación.
+SOLUCION_INTRO: Vamos a reparar la aplicación. Sigue estos pasos en orden:
+SOLUCION_PASOS: Guarda tus archivos y cierra por completo la aplicación que falla | Presiona la tecla Windows, escribe "Aplicaciones instaladas" y ábrelo | Busca la aplicación (para Excel, Word o PowerPoint busca "Microsoft 365" u "Office"), haz clic en los 3 puntos (⋯) y entra en "Modificar" u "Opciones avanzadas" | Pulsa "Reparar" (en Office elige "Reparación rápida") y espera a que termine | Abre la aplicación y, si sigue fallando y ves el botón "Restablecer" en "Opciones avanzadas", púlsalo | Reinicia el equipo, abre la aplicación y pruébala de nuevo
+VALIDA_PASOS: ¿Ya cerraste por completo la aplicación? (sí / no) | ¿Lograste abrir "Aplicaciones instaladas"? (sí / no) | ¿Encontraste la aplicación y entraste en "Modificar" u "Opciones avanzadas"? (sí / no) | ¿Terminó la reparación? (sí / no) | ¿Ya probaste la aplicación y la restableciste si hacía falta y aparecía el botón? (sí / no)
+AYUDA_PASOS: Abre el Administrador de tareas (Ctrl + Mayús + Esc), selecciona la aplicación y pulsa "Finalizar tarea". | En Windows 10 se llama "Aplicaciones y características"; búscalo con ese nombre. | Usa el buscador de la lista; en Windows 10 haz clic sobre la aplicación para ver "Modificar" u "Opciones avanzadas". Si te pide clave de administrador, escribe *ticket*. | Deja la ventana abierta hasta que avise que terminó; si te pide clave de administrador o no aparece "Reparar", escribe *ticket*. | Si la aplicación ya funciona o no aparece "Restablecer" (Office no suele tenerlo), responde sí y continuamos.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya funciona la aplicación? (sí / no)
+MENSAJE_RESUELTO: ¡Qué bueno que ya funciona! Si vuelve a pasar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará o reinstalará la aplicación y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: excel|word|powerpoint|office|aplicacion|aplicativo|programa
+PALABRAS_FALLA: no abre|se cierra|se cuelga|se congela|no responde|no funciona|da error|reparar|restablecer
+----------------------------------------
+CASO_ID: caso_33_navegador_cache
+ETIQUETAS: navegador / chrome / edge / página no carga / página se ve mal / borrar caché / borrar cookies / sistema web no abre
+AREA: SOPORTE DE APLICACIONES
+SINTOMA: El usuario dice que una página o sistema web no carga o se ve mal en el navegador: "la página no carga", "Chrome me da error", "el sistema web se ve descuadrado". NO aplica si no tiene internet en general, a la VPN ni a contraseña olvidada.
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las pruebas previas (probar en ventana privada, borrar caché y cookies, reiniciar el navegador y probar otro navegador) y la página sigue fallando - SE DERIVA A SOPORTE N2
+AREA_DESTINO: SOPORTE N2
+NIVEL_SOPORTE: N2
+CATEGORIA_TICKET: NAVEGADOR - PAGINA NO CARGA
+PRIORIDAD_TICKET: Media
+TIEMPO_ESTIMADO: 1 día hábil
+SOLUCION_INTRO: Vamos a limpiar tu navegador. Sigue estos pasos en orden:
+SOLUCION_PASOS: Abre una ventana privada (Ctrl + Mayús + N en Chrome o Edge) y prueba la página | Presiona Ctrl + Mayús + Supr, marca "Cookies" y "Archivos e imágenes en caché" y bórralos (se cerrarán tus sesiones web) | Cierra todas las ventanas del navegador y ábrelo de nuevo | Prueba la página y, si sigue fallando, ábrela en otro navegador
+VALIDA_PASOS: ¿Ya probaste la página en una ventana privada? (sí / no) | ¿Borraste las cookies y la caché? (sí / no) | ¿Ya cerraste y volviste a abrir el navegador? (sí / no)
+AYUDA_PASOS: Haz clic en los 3 puntos del navegador y elige "Nueva ventana de incógnito" o "Nueva ventana InPrivate". | En el menú de 3 puntos entra a Configuración, busca "Borrar datos de navegación" y marca cookies y caché. | Cierra cada ventana con la X; si sigue abierto, finalízalo desde el Administrador de tareas (Ctrl + Mayús + Esc).
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya carga bien la página? (sí / no)
+MENSAJE_RESUELTO: ¡Qué bueno que ya carga! Si vuelve a pasar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará el navegador o el sistema web y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: navegador|chrome|edge|pagina web|sistema web
+PALABRAS_FALLA: no carga|se ve mal|no abre|se queda en blanco|da error|cache|cookies
+----------------------------------------
+CASO_ID: caso_34_aplicacion_predeterminada
+ETIQUETAS: aplicación predeterminada / programa predeterminado / pdf se abre en el navegador / archivo se abre con otro programa / abrir con / cambiar programa
+AREA: SOPORTE DE APLICACIONES
+SINTOMA: El usuario dice que sus archivos se abren con un programa que no corresponde: "los PDF se me abren en el navegador", "el Excel se abre con otro programa", "quiero cambiar el programa predeterminado". NO aplica si la aplicación correcta falla o no abre (caso de reparar aplicación).
+ACCION: GUIAR_Y_ESCALAR
+RESPUESTA_EXACTA: si
+MODO: PASO_A_PASO
+TIPO_TICKET: INCIDENCIA
+DATOS_OBLIGATORIOS: descripcion
+DATOS_OPCIONALES: hostname, aplicacion_servicio
+DIAGNOSTICO_TICKET: usuario realizó las pruebas previas (usar "Abrir con", elegir el programa y marcarlo como predeterminado) y el archivo sigue sin abrirse con el programa correcto - SE DERIVA A SOPORTE N2
+AREA_DESTINO: SOPORTE N2
+NIVEL_SOPORTE: N2
+CATEGORIA_TICKET: APLICACION - PROGRAMA PREDETERMINADO
+PRIORIDAD_TICKET: Baja
+TIEMPO_ESTIMADO: 1 día hábil
+SOLUCION_INTRO: Vamos a elegir el programa correcto. Sigue estos pasos en orden:
+SOLUCION_PASOS: Ubica en el Explorador de archivos uno de los archivos que se abre con el programa equivocado | Haz clic derecho sobre el archivo y elige "Abrir con" > "Elegir otra aplicación" | Selecciona el programa correcto y marca la opción para usarlo siempre | Cierra el archivo y ábrelo otra vez con doble clic
+VALIDA_PASOS: ¿Ubicaste el archivo? (sí / no) | ¿Se abrió la lista de aplicaciones? (sí / no) | ¿Elegiste el programa correcto y lo marcaste para usarlo siempre? (sí / no)
+AYUDA_PASOS: Abre el Explorador de archivos (tecla Windows + E) y revisa en Descargas o Documentos. | En Windows 11, si no ves "Abrir con", elige primero "Mostrar más opciones". | La opción dice "Siempre" o "Usar siempre esta aplicación"; si el programa no aparece en la lista, escribe *ticket*.
+PREGUNTA_FINAL: Cuando termines, cuéntame: ¿ya se abre con el programa correcto? (sí / no)
+MENSAJE_RESUELTO: ¡Perfecto, ya se abre como corresponde! Si vuelve a pasar, aquí estoy. ¡Que tengas un buen día!
+MENSAJE_TICKET: Como no se logró solucionar con las pruebas, generé tu ticket: **{ticket}**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará la configuración de tu equipo y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+PALABRAS_APP: pdf|archivo|predeterminad
+PALABRAS_FALLA: se abre con|abre con otro|programa equivocado|se abre en el navegador|cambiar|predeterminad

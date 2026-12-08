@@ -1,0 +1,11 @@
+{
+    default_sni 192.168.245.137
+}
+
+https://192.168.245.137 {
+    tls internal
+    encode gzip
+    reverse_proxy app:80 {
+        flush_interval -1
+    }
+}

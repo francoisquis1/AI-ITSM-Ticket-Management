@@ -1,0 +1,1138 @@
+# ============================================================================
+# GUION DE DIÁLOGOS (referencia) - "si el usuario dice X, el asistente responde Y"
+# Archivo con "_" al inicio: NO se envía a la IA ni se lee como caso. Es solo para consulta/pruebas.
+# La fuente real de cada respuesta es 2.casos_guiados.txt; este archivo muestra el resultado exacto.
+# ============================================================================
+#
+# REGLAS FIJAS (valen para los 10 casos)
+#  - El asistente NUNCA entrega el ticket al inicio. Primero va el guion, paso a paso.
+#  - "sí"  -> siguiente paso. En el último paso, "sí" = resuelto.
+#  - "no"  -> 1.ª vez: ayuda del paso + se repite el paso. 2.ª vez: se deriva. En el último paso, "no" = se deriva.
+#  - Respuesta que no es sí/no -> el asistente repite el paso con este aviso:
+#      "Para seguir necesito que me respondas **sí** o **no** (también puedes escribir *cancelar* para salir o *ticket* para derivarlo)."
+#  - "cancelar" -> "Listo, dejé la guía. Si necesitas algo más con tu equipo, correo o accesos, cuéntame." (sin ticket)
+#  - "ticket"   -> "Entiendo, lo derivamos a un analista para que lo revise." + petición de datos + ticket.
+#  - El ticket se entrega SIEMPRE al final, después de pedir y validar los datos del solicitante.
+#  - Resuelto:  "¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **WO000000000123**. ¡Que tengas un buen día!"
+#  - Derivado:  MENSAJE_TICKET del caso (número, área, tiempo estimado y qué procede).
+#  - Saludo inicial de la pantalla: "Hola, soy el asistente de la mesa de ayuda. Cuéntame qué problema tienes y te indico cómo resolverlo."
+# ============================================================================
+
+
+# ################################################################
+# CASO 1: caso_22_impresora_no_imprime
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   la impresora no imprim
+ASISTENTE: Vamos a destrabar la impresión. Prueba esto en orden:
+
+           **Paso 1 de 6:** Verifica que la impresora esté encendida, con papel y sin luces de error ni papel atascado
+
+           ¿La impresora está encendida, con papel y sin luces de error ni papel atascado? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 6:** Revisa que el cable USB o la conexión de red de la impresora estén firmes
+
+           ¿El cable USB o la conexión de red están firmes? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 6:** Presiona la tecla Windows, busca "Impresoras y escáneres" y ábrelo
+
+           ¿Lograste abrir "Impresoras y escáneres"? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 6:** Selecciona tu impresora, pulsa "Abrir cola de impresión" y, en el menú "Impresora", elige "Cancelar todos los documentos"
+
+           ¿Cancelaste todos los documentos de la cola de impresión? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 5 de 6:** Apaga la impresora, espera 30 segundos y vuelve a encenderla
+
+           ¿Ya volviste a encender la impresora? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 6 de 6:** Envía a imprimir una página de prueba o tu documento de nuevo
+
+           Cuando termines, cuéntame: ¿ya imprime? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 6; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará la impresora y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   la impresora no imprim
+ASISTENTE: Vamos a destrabar la impresión. Prueba esto en orden:
+
+           **Paso 1 de 6:** Verifica que la impresora esté encendida, con papel y sin luces de error ni papel atascado
+
+           ¿La impresora está encendida, con papel y sin luces de error ni papel atascado? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 6:** Revisa que el cable USB o la conexión de red de la impresora estén firmes
+
+           ¿El cable USB o la conexión de red están firmes? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Desconecta y vuelve a conectar el cable USB o de red hasta que quede firme; si es por Wi-Fi, revisa que la impresora esté en la misma red.
+
+           **Paso 2 de 6:** Revisa que el cable USB o la conexión de red de la impresora estén firmes
+
+           ¿El cable USB o la conexión de red están firmes? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará la impresora y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 6 (Revisa que el cable USB o la conexión de red de la impresora estén firmes) tras reintentar - SE DERIVA A SOPORTE N2)
+
+# ################################################################
+# CASO 2: caso_23_outlook_bandeja_salida
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   mis correos se quedan en la bandeja de salida
+ASISTENTE: Seguro es algo rápido de arreglar. Sigue estos pasos:
+
+           **Paso 1 de 5:** Confirma que tienes internet abriendo cualquier página web
+
+           ¿Abre correctamente la página web que probaste? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** En Outlook, ve a la pestaña "Enviar y recibir" y revisa que "Trabajar sin conexión" NO esté resaltado (si lo está, haz clic para desactivarlo)
+
+           ¿Ya tienes desactivado "Trabajar sin conexión"? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 5:** Abre el mensaje atascado en la "Bandeja de salida" y, si tiene adjuntos muy pesados (más de 20 MB), quítalos o compártelos por OneDrive
+
+           ¿Revisaste el mensaje atascado y quitaste los adjuntos muy pesados, si tenía? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 5:** Cierra Outlook por completo y ábrelo de nuevo
+
+           ¿Ya volviste a abrir Outlook? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 5 de 5:** Presiona F9 (Enviar y recibir todo) y revisa que la Bandeja de salida quede vacía
+
+           Cuando termines, cuéntame: ¿ya salieron tus correos? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 5; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N3 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará tu cuenta de correo y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   mis correos se quedan en la bandeja de salida
+ASISTENTE: Seguro es algo rápido de arreglar. Sigue estos pasos:
+
+           **Paso 1 de 5:** Confirma que tienes internet abriendo cualquier página web
+
+           ¿Abre correctamente la página web que probaste? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** En Outlook, ve a la pestaña "Enviar y recibir" y revisa que "Trabajar sin conexión" NO esté resaltado (si lo está, haz clic para desactivarlo)
+
+           ¿Ya tienes desactivado "Trabajar sin conexión"? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. En la pestaña "Enviar y recibir" busca el botón "Trabajar sin conexión" (a la derecha); si se ve resaltado, haz clic una vez para desactivarlo.
+
+           **Paso 2 de 5:** En Outlook, ve a la pestaña "Enviar y recibir" y revisa que "Trabajar sin conexión" NO esté resaltado (si lo está, haz clic para desactivarlo)
+
+           ¿Ya tienes desactivado "Trabajar sin conexión"? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N3 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará tu cuenta de correo y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 5 (En Outlook, ve a la pestaña "Enviar y recibir" y revisa que "Trabajar sin conexión" NO esté resaltado (si lo está, haz clic para desactivarlo)) tras reintentar - SE DERIVA A SOPORTE N3)
+
+# ################################################################
+# CASO 3: caso_24_teams_camara_microfono
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   en Teams no me escuchan en la reunión
+ASISTENTE: Revisemos tu cámara y micrófono paso a paso:
+
+           **Paso 1 de 5:** Cierra Teams por completo y ábrelo de nuevo
+
+           ¿Ya cerraste y volviste a abrir Teams? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** En Teams, haz clic en los 3 puntos (⋯) > Configuración > Dispositivos y elige tu micrófono y tu cámara correctos
+
+           ¿Elegiste tu micrófono y tu cámara correctos en Dispositivos? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 5:** Cierra cualquier otra aplicación que pueda estar usando la cámara o el micrófono (Zoom, Meet, la app Cámara de Windows)
+
+           ¿Cerraste las otras aplicaciones que podían estar usando la cámara o el micrófono? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 5:** Abre Configuración de Windows > Privacidad y seguridad > Cámara (y luego Micrófono) y activa "Permitir que las aplicaciones accedan"
+
+           ¿Activaste los permisos de cámara y micrófono en Windows? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 5 de 5:** Si usas audífonos o cámara USB, desconéctalos, conéctalos en otro puerto y vuelve a probar
+
+           Cuando termines, cuéntame: ¿ya funcionan tu cámara y tu micrófono? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 5; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará tu cámara o micrófono y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   en Teams no me escuchan en la reunión
+ASISTENTE: Revisemos tu cámara y micrófono paso a paso:
+
+           **Paso 1 de 5:** Cierra Teams por completo y ábrelo de nuevo
+
+           ¿Ya cerraste y volviste a abrir Teams? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** En Teams, haz clic en los 3 puntos (⋯) > Configuración > Dispositivos y elige tu micrófono y tu cámara correctos
+
+           ¿Elegiste tu micrófono y tu cámara correctos en Dispositivos? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. En Teams haz clic en los 3 puntos (⋯) junto a tu foto, entra a Configuración > Dispositivos y abre las listas de micrófono y cámara para elegir los de tu equipo.
+
+           **Paso 2 de 5:** En Teams, haz clic en los 3 puntos (⋯) > Configuración > Dispositivos y elige tu micrófono y tu cámara correctos
+
+           ¿Elegiste tu micrófono y tu cámara correctos en Dispositivos? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará tu cámara o micrófono y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 5 (En Teams, haz clic en los 3 puntos (⋯) > Configuración > Dispositivos y elige tu micrófono y tu cámara correctos) tras reintentar - SE DERIVA A SOPORTE N2)
+
+# ################################################################
+# CASO 4: caso_25_vpn_no_conecta
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   la VPN no conecta
+ASISTENTE: Vamos a reconectar tu VPN. Prueba esto en orden:
+
+           **Paso 1 de 5:** Confirma que tienes internet abriendo cualquier página web
+
+           ¿Abre correctamente una página web? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** Cierra por completo el cliente VPN (también desde los íconos ocultos junto al reloj) y ábrelo de nuevo
+
+           ¿Ya cerraste por completo el cliente VPN y lo volviste a abrir? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 5:** Verifica que tu usuario y contraseña estén bien escritos, con Bloq Mayús apagado
+
+           ¿Revisaste que tu usuario y contraseña estén bien escritos, con Bloq Mayús apagado? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 5:** Desconéctate de tu red Wi-Fi y vuelve a conectarte (o prueba con otra red, como el internet de tu celular) y reintenta la VPN
+
+           ¿Probaste reconectar tu Wi-Fi o usar otra red y reintentaste la VPN? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 5 de 5:** Reinicia tu equipo e intenta conectar otra vez
+
+           Cuando termines, cuéntame: ¿ya conectó la VPN? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 5; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Redes y Comunicaciones (tiempo estimado: 2 a 4 horas). Qué procede: se atenderá con prioridad alta y un analista se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   la VPN no conecta
+ASISTENTE: Vamos a reconectar tu VPN. Prueba esto en orden:
+
+           **Paso 1 de 5:** Confirma que tienes internet abriendo cualquier página web
+
+           ¿Abre correctamente una página web? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** Cierra por completo el cliente VPN (también desde los íconos ocultos junto al reloj) y ábrelo de nuevo
+
+           ¿Ya cerraste por completo el cliente VPN y lo volviste a abrir? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Haz clic derecho sobre el ícono de la VPN junto al reloj (si no lo ves, despliega los íconos ocultos con la flecha ^), elige Salir y ábrela otra vez.
+
+           **Paso 2 de 5:** Cierra por completo el cliente VPN (también desde los íconos ocultos junto al reloj) y ábrelo de nuevo
+
+           ¿Ya cerraste por completo el cliente VPN y lo volviste a abrir? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Redes y Comunicaciones (tiempo estimado: 2 a 4 horas). Qué procede: se atenderá con prioridad alta y un analista se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 5 (Cierra por completo el cliente VPN (también desde los íconos ocultos junto al reloj) y ábrelo de nuevo) tras reintentar - SE DERIVA A REDES Y COMUNICACIONES)
+
+# ################################################################
+# CASO 5: caso_26_disco_lleno
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   mi disco está lleno, no hay espacio
+ASISTENTE: Vamos a liberar espacio sin perder tus archivos importantes:
+
+           **Paso 1 de 5:** Vacía la papelera de reciclaje (clic derecho sobre su ícono > "Vaciar Papelera de reciclaje")
+
+           ¿Ya vaciaste la papelera de reciclaje? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** Abre Configuración > Sistema > Almacenamiento y espera a que termine de analizar
+
+           ¿Ya abriste Configuración > Sistema > Almacenamiento y terminó de analizar? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 5:** Entra en "Archivos temporales", marca los archivos temporales y pulsa "Quitar archivos" (no marques "Descargas" si aún necesitas esos archivos)
+
+           ¿Quitaste los archivos temporales? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 5:** Revisa tu carpeta Descargas y elimina o mueve a OneDrive lo que ya no uses
+
+           ¿Revisaste tu carpeta Descargas y eliminaste o moviste lo que ya no usas? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 5 de 5:** Reinicia el equipo y revisa cuánto espacio libre quedó
+
+           Cuando termines, cuéntame: ¿ya tienes espacio libre? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **WO000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 5; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **WO000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 a 2 días hábiles). Qué procede: un analista evaluará la limpieza o ampliación de espacio y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   mi disco está lleno, no hay espacio
+ASISTENTE: Vamos a liberar espacio sin perder tus archivos importantes:
+
+           **Paso 1 de 5:** Vacía la papelera de reciclaje (clic derecho sobre su ícono > "Vaciar Papelera de reciclaje")
+
+           ¿Ya vaciaste la papelera de reciclaje? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 5:** Abre Configuración > Sistema > Almacenamiento y espera a que termine de analizar
+
+           ¿Ya abriste Configuración > Sistema > Almacenamiento y terminó de analizar? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Presiona la tecla Windows, escribe "Almacenamiento" y ábrelo; espera unos segundos a que termine de analizar.
+
+           **Paso 2 de 5:** Abre Configuración > Sistema > Almacenamiento y espera a que termine de analizar
+
+           ¿Ya abriste Configuración > Sistema > Almacenamiento y terminó de analizar? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **WO000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 a 2 días hábiles). Qué procede: un analista evaluará la limpieza o ampliación de espacio y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 5 (Abre Configuración > Sistema > Almacenamiento y espera a que termine de analizar) tras reintentar - SE DERIVA A SOPORTE N2)
+
+# ################################################################
+# CASO 6: caso_27_solicitud_equipo_prestamo
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   necesito una laptop prestada para una capacitación
+ASISTENTE: Con gusto te ayudo. Antes de generar la solicitud validemos unos puntos para que salga completa.
+
+           Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Define qué equipo necesitas (laptop, monitor, proyector u otro) y para qué actividad lo usarás
+
+           ¿Ya tienes claro qué equipo necesitas y para qué? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Anota la fecha en que lo necesitas y, si es préstamo, la fecha en que lo devolverás
+
+           ¿Ya anotaste las fechas de uso y de devolución? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 4:** Confirma que tu jefe inmediato autoriza la solicitud
+
+           ¿Tu jefe inmediato ya autorizó la solicitud? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 4:** Pregunta en tu área si hay un equipo disponible que puedas usar mientras tanto
+
+           Cuando termines, cuéntame: ¿ya conseguiste un equipo en tu área y no necesitas la solicitud? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **WO000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 4; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como aún necesitas el equipo, generé tu solicitud: **WO000000000123**. Se derivó a Soporte N2 (tiempo estimado: 2 a 3 días hábiles). Qué procede: un analista revisará la disponibilidad y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   necesito una laptop prestada para una capacitación
+ASISTENTE: Con gusto te ayudo. Antes de generar la solicitud validemos unos puntos para que salga completa.
+
+           Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Define qué equipo necesitas (laptop, monitor, proyector u otro) y para qué actividad lo usarás
+
+           ¿Ya tienes claro qué equipo necesitas y para qué? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Anota la fecha en que lo necesitas y, si es préstamo, la fecha en que lo devolverás
+
+           ¿Ya anotaste las fechas de uso y de devolución? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Indica el día de inicio y, si es temporal, el día de devolución; si no es temporal, basta con la fecha en que lo necesitas.
+
+           **Paso 2 de 4:** Anota la fecha en que lo necesitas y, si es préstamo, la fecha en que lo devolverás
+
+           ¿Ya anotaste las fechas de uso y de devolución? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como aún necesitas el equipo, generé tu solicitud: **WO000000000123**. Se derivó a Soporte N2 (tiempo estimado: 2 a 3 días hábiles). Qué procede: un analista revisará la disponibilidad y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 4 (Anota la fecha en que lo necesitas y, si es préstamo, la fecha en que lo devolverás) tras reintentar - SE DERIVA A SOPORTE N2)
+
+# ################################################################
+# CASO 7: caso_28_contrasena_olvidada
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   olvidé mi contraseña
+ASISTENTE: Por seguridad, no compartas tu contraseña con nadie, ni siquiera conmigo ni con soporte.
+
+           Primero descartemos lo más común. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Confirma que estás escribiendo bien tu usuario o código de acceso
+
+           ¿Tu usuario o código está bien escrito? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Apaga Bloq Mayús y escribe tu contraseña despacio (usa el ícono del ojo para ver lo que escribes)
+
+           ¿Probaste con Bloq Mayús apagado y viendo lo que escribes? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 4:** Si te avisa que tu contraseña venció y recuerdas la anterior, presiona Ctrl + Alt + Supr y elige "Cambiar una contraseña"
+
+           ¿Pudiste cambiar tu contraseña con Ctrl + Alt + Supr? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 4:** Prueba ingresar desde otro equipo o desde una ventana nueva del navegador
+
+           Cuando termines, cuéntame: ¿ya lograste ingresar? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **WO000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 4; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró ingresar, generé tu ticket: **WO000000000123**. Se derivó a Gestión de Accesos con prioridad alta (tiempo estimado: 10 a 15 minutos). Qué procede: el área de accesos restablecerá tu contraseña y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   olvidé mi contraseña
+ASISTENTE: Por seguridad, no compartas tu contraseña con nadie, ni siquiera conmigo ni con soporte.
+
+           Primero descartemos lo más común. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Confirma que estás escribiendo bien tu usuario o código de acceso
+
+           ¿Tu usuario o código está bien escrito? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Apaga Bloq Mayús y escribe tu contraseña despacio (usa el ícono del ojo para ver lo que escribes)
+
+           ¿Probaste con Bloq Mayús apagado y viendo lo que escribes? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Comprueba que la luz de Bloq Mayús esté apagada y pulsa el ícono del ojo para ver lo que escribes.
+
+           **Paso 2 de 4:** Apaga Bloq Mayús y escribe tu contraseña despacio (usa el ícono del ojo para ver lo que escribes)
+
+           ¿Probaste con Bloq Mayús apagado y viendo lo que escribes? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró ingresar, generé tu ticket: **WO000000000123**. Se derivó a Gestión de Accesos con prioridad alta (tiempo estimado: 10 a 15 minutos). Qué procede: el área de accesos restablecerá tu contraseña y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 4 (Apaga Bloq Mayús y escribe tu contraseña despacio (usa el ícono del ojo para ver lo que escribes)) tras reintentar - SE DERIVA A GESTION DE ACCESOS)
+
+# ################################################################
+# CASO 8: caso_29_punto_de_red
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   mi escritorio nuevo no tiene punto de red
+ASISTENTE: Entendido. Ten a la mano el piso y la ubicación exacta de tu puesto por si hay que generar el ticket.
+
+           Primero validemos tu puesto. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Revisa si en tu puesto hay una toma de red (una placa con un puerto cuadrado) en la pared, el piso o el mueble
+
+           ¿Hay una toma de red en tu puesto? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Conecta tu equipo a esa toma con un cable de red que sepas que funciona y mira si se enciende la luz del puerto
+
+           ¿Conectaste un cable que funciona y se encendió la luz del puerto? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 4:** Si no hay toma o no da señal, prueba con otra toma cercana que esté libre (por ejemplo, la de un puesto desocupado)
+
+           ¿Probaste con otra toma cercana que esté libre? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 4:** Reinicia tu equipo con el cable conectado y revisa si aparece la conexión de red
+
+           Cuando termines, cuéntame: ¿ya tienes conexión de red en tu puesto? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **WO000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 4; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como tu puesto sigue sin red cableada, generé tu solicitud: **WO000000000123**. Se derivó a Redes y Comunicaciones (tiempo estimado: 3 a 5 días hábiles). Qué procede: un analista validará la ubicación y programará la revisión o instalación del punto, y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   mi escritorio nuevo no tiene punto de red
+ASISTENTE: Entendido. Ten a la mano el piso y la ubicación exacta de tu puesto por si hay que generar el ticket.
+
+           Primero validemos tu puesto. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Revisa si en tu puesto hay una toma de red (una placa con un puerto cuadrado) en la pared, el piso o el mueble
+
+           ¿Hay una toma de red en tu puesto? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Conecta tu equipo a esa toma con un cable de red que sepas que funciona y mira si se enciende la luz del puerto
+
+           ¿Conectaste un cable que funciona y se encendió la luz del puerto? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Prueba con otro cable de red (por ejemplo, el de un compañero) y conéctalo bien hasta escuchar el clic.
+
+           **Paso 2 de 4:** Conecta tu equipo a esa toma con un cable de red que sepas que funciona y mira si se enciende la luz del puerto
+
+           ¿Conectaste un cable que funciona y se encendió la luz del puerto? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como tu puesto sigue sin red cableada, generé tu solicitud: **WO000000000123**. Se derivó a Redes y Comunicaciones (tiempo estimado: 3 a 5 días hábiles). Qué procede: un analista validará la ubicación y programará la revisión o instalación del punto, y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 4 (Conecta tu equipo a esa toma con un cable de red que sepas que funciona y mira si se enciende la luz del puerto) tras reintentar - SE DERIVA A REDES Y COMUNICACIONES)
+
+# ################################################################
+# CASO 9: caso_30_carpeta_compartida
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   no puedo entrar a la carpeta compartida de contabilidad
+ASISTENTE: Claro. Ten a la mano la ruta o el nombre de la carpeta y quién es su responsable (quien aprueba el acceso).
+
+           Validemos primero el acceso. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Verifica la ruta o el enlace exacto de la carpeta (pídelo a un compañero que sí entre, si no lo tienes)
+
+           ¿Tienes la ruta o el enlace correcto de la carpeta? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Intenta abrirla de nuevo pegando la ruta en el Explorador de archivos, o abriendo el enlace con tu cuenta corporativa
+
+           ¿Probaste abrirla de nuevo con tu cuenta corporativa? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 4:** Cierra sesión en Windows (o en el navegador) y vuelve a ingresar para actualizar tus permisos
+
+           ¿Cerraste sesión y volviste a ingresar? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 4:** Confirma con el responsable de la carpeta que ya autorizó tu acceso
+
+           Cuando termines, cuéntame: ¿ya puedes abrir la carpeta? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **WO000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 4; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como aún no tienes acceso, generé tu solicitud: **WO000000000123**. Se derivó a Gestión de Accesos (tiempo estimado: 1 a 2 días hábiles). Qué procede: el área validará la aprobación del responsable de la carpeta, te asignará el permiso y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   no puedo entrar a la carpeta compartida de contabilidad
+ASISTENTE: Claro. Ten a la mano la ruta o el nombre de la carpeta y quién es su responsable (quien aprueba el acceso).
+
+           Validemos primero el acceso. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Verifica la ruta o el enlace exacto de la carpeta (pídelo a un compañero que sí entre, si no lo tienes)
+
+           ¿Tienes la ruta o el enlace correcto de la carpeta? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Intenta abrirla de nuevo pegando la ruta en el Explorador de archivos, o abriendo el enlace con tu cuenta corporativa
+
+           ¿Probaste abrirla de nuevo con tu cuenta corporativa? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Copia la ruta, pégala en la barra del Explorador de archivos y presiona Enter; en SharePoint, entra con tu correo corporativo.
+
+           **Paso 2 de 4:** Intenta abrirla de nuevo pegando la ruta en el Explorador de archivos, o abriendo el enlace con tu cuenta corporativa
+
+           ¿Probaste abrirla de nuevo con tu cuenta corporativa? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como aún no tienes acceso, generé tu solicitud: **WO000000000123**. Se derivó a Gestión de Accesos (tiempo estimado: 1 a 2 días hábiles). Qué procede: el área validará la aprobación del responsable de la carpeta, te asignará el permiso y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 4 (Intenta abrirla de nuevo pegando la ruta en el Explorador de archivos, o abriendo el enlace con tu cuenta corporativa) tras reintentar - SE DERIVA A GESTION DE ACCESOS)
+
+# ################################################################
+# CASO 10: caso_31_telefono_anexo
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   mi teléfono fijo no tiene tono
+ASISTENTE: Revisemos tu teléfono paso a paso. Si lo que necesitas es un anexo nuevo o mover el teléfono, escribe *ticket* y lo derivamos de inmediato.
+
+           **Paso 1 de 4:** Revisa que el cable del teléfono esté firme en el teléfono y en la toma de la pared, y que el cable de corriente (si lo usa) esté enchufado
+
+           ¿Los cables están firmes en el teléfono y en la pared? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Levanta el auricular y mira si la pantalla del teléfono está encendida
+
+           ¿La pantalla del teléfono está encendida? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 4:** Desconecta el teléfono (cable de red o de corriente) por 30 segundos y vuelve a conectarlo
+
+           ¿Ya volviste a conectar el teléfono? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 4:** Espera 1 o 2 minutos a que termine de iniciar y prueba llamar a otro anexo interno
+
+           Cuando termines, cuéntame: ¿ya tienes tono y puedes llamar? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 4; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como el teléfono sigue sin funcionar, generé tu ticket: **INC000000000123**. Se derivó a Redes y Comunicaciones (tiempo estimado: 1 a 2 días hábiles). Qué procede: un analista revisará la línea o el anexo y se comunicará contigo por el anexo alterno o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   mi teléfono fijo no tiene tono
+ASISTENTE: Revisemos tu teléfono paso a paso. Si lo que necesitas es un anexo nuevo o mover el teléfono, escribe *ticket* y lo derivamos de inmediato.
+
+           **Paso 1 de 4:** Revisa que el cable del teléfono esté firme en el teléfono y en la toma de la pared, y que el cable de corriente (si lo usa) esté enchufado
+
+           ¿Los cables están firmes en el teléfono y en la pared? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Levanta el auricular y mira si la pantalla del teléfono está encendida
+
+           ¿La pantalla del teléfono está encendida? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. Si la pantalla está apagada, revisa el cable de corriente o de red; si sigue apagada, anótalo para el ticket.
+
+           **Paso 2 de 4:** Levanta el auricular y mira si la pantalla del teléfono está encendida
+
+           ¿La pantalla del teléfono está encendida? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como el teléfono sigue sin funcionar, generé tu ticket: **INC000000000123**. Se derivó a Redes y Comunicaciones (tiempo estimado: 1 a 2 días hábiles). Qué procede: un analista revisará la línea o el anexo y se comunicará contigo por el anexo alterno o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 4 (Levanta el auricular y mira si la pantalla del teléfono está encendida) tras reintentar - SE DERIVA A REDES Y COMUNICACIONES)
+
+# ################################################################
+# CASO 11: caso_32_reparar_aplicacion
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   mi Excel no abre
+ASISTENTE: Antes de empezar, guarda tu trabajo. El botón "Restablecer" puede borrar la configuración y los datos guardados dentro de la aplicación.
+
+           Vamos a reparar la aplicación. Sigue estos pasos en orden:
+
+           **Paso 1 de 6:** Guarda tus archivos y cierra por completo la aplicación que falla
+
+           ¿Ya cerraste por completo la aplicación? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 6:** Presiona la tecla Windows, escribe "Aplicaciones instaladas" y ábrelo
+
+           ¿Lograste abrir "Aplicaciones instaladas"? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 6:** Busca la aplicación (para Excel, Word o PowerPoint busca "Microsoft 365" u "Office"), haz clic en los 3 puntos (⋯) y entra en "Modificar" u "Opciones avanzadas"
+
+           ¿Encontraste la aplicación y entraste en "Modificar" u "Opciones avanzadas"? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 6:** Pulsa "Reparar" (en Office elige "Reparación rápida") y espera a que termine
+
+           ¿Terminó la reparación? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 5 de 6:** Abre la aplicación y, si sigue fallando y ves el botón "Restablecer" en "Opciones avanzadas", púlsalo
+
+           ¿Ya probaste la aplicación y la restableciste si hacía falta y aparecía el botón? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 6 de 6:** Reinicia el equipo, abre la aplicación y pruébala de nuevo
+
+           Cuando termines, cuéntame: ¿ya funciona la aplicación? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 6; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará o reinstalará la aplicación y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   mi Excel no abre
+ASISTENTE: Antes de empezar, guarda tu trabajo. El botón "Restablecer" puede borrar la configuración y los datos guardados dentro de la aplicación.
+
+           Vamos a reparar la aplicación. Sigue estos pasos en orden:
+
+           **Paso 1 de 6:** Guarda tus archivos y cierra por completo la aplicación que falla
+
+           ¿Ya cerraste por completo la aplicación? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 6:** Presiona la tecla Windows, escribe "Aplicaciones instaladas" y ábrelo
+
+           ¿Lograste abrir "Aplicaciones instaladas"? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. En Windows 10 se llama "Aplicaciones y características"; búscalo con ese nombre.
+
+           **Paso 2 de 6:** Presiona la tecla Windows, escribe "Aplicaciones instaladas" y ábrelo
+
+           ¿Lograste abrir "Aplicaciones instaladas"? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará o reinstalará la aplicación y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 6 (Presiona la tecla Windows, escribe "Aplicaciones instaladas" y ábrelo) tras reintentar - SE DERIVA A SOPORTE N2)
+
+# ################################################################
+# CASO 12: caso_33_navegador_cache
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   la página no carga en Chrome
+ASISTENTE: Vamos a limpiar tu navegador. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Abre una ventana privada (Ctrl + Mayús + N en Chrome o Edge) y prueba la página
+
+           ¿Ya probaste la página en una ventana privada? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Presiona Ctrl + Mayús + Supr, marca "Cookies" y "Archivos e imágenes en caché" y bórralos (se cerrarán tus sesiones web)
+
+           ¿Borraste las cookies y la caché? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 4:** Cierra todas las ventanas del navegador y ábrelo de nuevo
+
+           ¿Ya cerraste y volviste a abrir el navegador? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 4:** Prueba la página y, si sigue fallando, ábrela en otro navegador
+
+           Cuando termines, cuéntame: ¿ya carga bien la página? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 4; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará el navegador o el sistema web y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   la página no carga en Chrome
+ASISTENTE: Vamos a limpiar tu navegador. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Abre una ventana privada (Ctrl + Mayús + N en Chrome o Edge) y prueba la página
+
+           ¿Ya probaste la página en una ventana privada? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Presiona Ctrl + Mayús + Supr, marca "Cookies" y "Archivos e imágenes en caché" y bórralos (se cerrarán tus sesiones web)
+
+           ¿Borraste las cookies y la caché? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. En el menú de 3 puntos entra a Configuración, busca "Borrar datos de navegación" y marca cookies y caché.
+
+           **Paso 2 de 4:** Presiona Ctrl + Mayús + Supr, marca "Cookies" y "Archivos e imágenes en caché" y bórralos (se cerrarán tus sesiones web)
+
+           ¿Borraste las cookies y la caché? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará el navegador o el sistema web y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 4 (Presiona Ctrl + Mayús + Supr, marca "Cookies" y "Archivos e imágenes en caché" y bórralos (se cerrarán tus sesiones web)) tras reintentar - SE DERIVA A SOPORTE N2)
+
+# ################################################################
+# CASO 13: caso_34_aplicacion_predeterminada
+# ################################################################
+
+## RUTA A - se soluciona (todo "sí")
+
+USUARIO:   los PDF se me abren en el navegador
+ASISTENTE: Vamos a elegir el programa correcto. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Ubica en el Explorador de archivos uno de los archivos que se abre con el programa equivocado
+
+           ¿Ubicaste el archivo? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Haz clic derecho sobre el archivo y elige "Abrir con" > "Elegir otra aplicación"
+
+           ¿Se abrió la lista de aplicaciones? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 3 de 4:** Selecciona el programa correcto y marca la opción para usarlo siempre
+
+           ¿Elegiste el programa correcto y lo marcaste para usarlo siempre? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 4 de 4:** Cierra el archivo y ábrelo otra vez con doble clic
+
+           Cuando termines, cuéntame: ¿ya se abre con el programa correcto? (sí / no)
+USUARIO:   sí
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejaré tu caso registrado en un ticket.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: ¡Qué bueno que se solucionó! Igual dejé registrado tu caso: tu número de ticket es **INC000000000123**. ¡Que tengas un buen día!
+
+## RUTA B - no se soluciona al final (último paso "no")
+
+(Igual que la Ruta A hasta el paso 4; ahí el usuario responde "no")
+USUARIO:   no
+ASISTENTE: Gracias por probar todos los pasos. Lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará la configuración de tu equipo y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+
+## RUTA C - se detiene en el paso 2 (dos "no" seguidos)
+
+USUARIO:   los PDF se me abren en el navegador
+ASISTENTE: Vamos a elegir el programa correcto. Sigue estos pasos en orden:
+
+           **Paso 1 de 4:** Ubica en el Explorador de archivos uno de los archivos que se abre con el programa equivocado
+
+           ¿Ubicaste el archivo? (sí / no)
+USUARIO:   sí
+ASISTENTE: **Paso 2 de 4:** Haz clic derecho sobre el archivo y elige "Abrir con" > "Elegir otra aplicación"
+
+           ¿Se abrió la lista de aplicaciones? (sí / no)
+USUARIO:   no
+ASISTENTE: No te preocupes. En Windows 11, si no ves "Abrir con", elige primero "Mostrar más opciones".
+
+           **Paso 2 de 4:** Haz clic derecho sobre el archivo y elige "Abrir con" > "Elegir otra aplicación"
+
+           ¿Se abrió la lista de aplicaciones? (sí / no)
+USUARIO:   no
+ASISTENTE: No pasa nada, lo derivamos a un analista para que lo revise.
+
+           Para generar tu ticket necesito estos datos, respóndelos todos en un solo mensaje:
+           1. Nombre completo del usuario afectado (si eres tú, escribe "yo")
+           2. Código de usuario del afectado
+           3. Número de celular o anexo (RPC) donde te podamos contactar
+           4. Sede desde la que te comunicas
+           5. Tu correo electrónico
+USUARIO:   yo, código U12345, anexo 4521, sede San Miguel, admin@empresa.com
+ASISTENTE: Como no se logró solucionar con las pruebas, generé tu ticket: **INC000000000123**. Se derivó a Soporte N2 (tiempo estimado: 1 día hábil). Qué procede: un analista revisará la configuración de tu equipo y se comunicará contigo por el anexo o correo que indicaste. ¡Que tengas un buen día!
+(En el ticket queda la nota: el usuario NO pudo completar el paso 2 de 4 (Haz clic derecho sobre el archivo y elige "Abrir con" > "Elegir otra aplicación") tras reintentar - SE DERIVA A SOPORTE N2)

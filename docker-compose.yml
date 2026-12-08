@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS}
+      MYSQL_DATABASE: mesa_ayuda
+      MYSQL_USER: mesa_user
+      MYSQL_PASSWORD: ${DB_PASS}
+      TZ: America/Lima
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENTORNO: produccion
+      DB_HOST: db
+      DB_NAME: mesa_ayuda
+      DB_USER: mesa_user
+      DB_PASS: ${DB_PASS}
+      DB_SSL: "0"
+      GEMINI_API_KEYS: ${GEMINI_API_KEYS:-}
+      CLAVE_USUARIO: ${CLAVE_USUARIO}
+      CLAVE_ANALISTA: ${CLAVE_ANALISTA}
+      SEDES_VALIDAS: ${SEDES_VALIDAS:-}
+      CORREO_DOMINIOS: ${CORREO_DOMINIOS:-}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "${HTTP_PORT}:80"
+      - "${HTTPS_PORT}:${HTTPS_PORT}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:

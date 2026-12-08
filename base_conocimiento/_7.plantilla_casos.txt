@@ -1,0 +1,102 @@
+# ============================================================================
+# GUÍA PARA AGREGAR CASOS DE "SOLUCIÓN GUIADA"
+# (este archivo empieza con "_": NO se envía a la IA ni se lee como caso; es solo para ti)
+# ============================================================================
+#
+# ¿Qué es un caso guiado?
+#   Un problema que el propio usuario puede resolver siguiendo unos pasos (ej. reparar
+#   Excel desde Windows). Flujo:
+#     1) El usuario describe el problema  -> la IA identifica el caso (caso_id).
+#     2) El SERVIDOR le muestra los pasos exactos de SOLUCION_PASOS (las pruebas a
+#        descartar) y pregunta si funcionó.
+#     3) "sí"  -> el sistema deja igual un ticket de registro (resuelto); el ticket es siempre lo último.
+#        "no"  -> el servidor pide los datos (afectado, código, anexo/RPC, sede, correo),
+#                 crea el ticket derivado (con DIAGNOSTICO_TICKET en la ficha) y al final
+#                 muestra MENSAJE_TICKET con el número de ticket.
+#   La IA no inventa los pasos ni los mensajes: salen tal cual de tu archivo.
+#   Regla de esta base: los 10 casos son GUIAR_Y_ESCALAR + PASO_A_PASO. No uses CREAR_TICKET (salta las pruebas).
+#
+# CÓMO AGREGAR UNO NUEVO
+#   1. Copia el bloque de ejemplo de abajo en un .txt de la carpeta base_conocimiento
+#      (por ejemplo 5.soporte_aplicaciones.txt, o crea 6.otro_tema.txt). Los bloques se
+#      separan con una línea de 10 o más guiones.
+#   2. Cambia CASO_ID (único, sin espacios), ETIQUETAS, SINTOMA y el resto de campos.
+#   3. Cada campo va en UNA sola línea (aunque sea larga). Los pasos van separados por " | ".
+#   4. Guarda. No hace falta tocar el código ni reiniciar nada.
+#
+# CAMPOS
+#   INSTRUCCION_IA     (opcional) indicación corta SOLO para la IA (una línea). Los demás campos
+#                      de servidor (pasos, mensajes, ticket) la IA no los ve.
+#   CASO_ID            Identificador único. Ej: caso_3_impresora_atascada
+#   ETIQUETAS          Palabras/frases del problema (ayudan a la IA a reconocerlo)
+#   SINTOMA            Cómo lo dice el usuario, con varios ejemplos. Aclara también lo que
+#                      NO es este caso, para que la IA no lo confunda con otro.
+#   ACCION             GUIAR_Y_ESCALAR  (pruebas primero; ticket solo si no se resuelve)
+#                      CREAR_TICKET     (ticket directo, sin pruebas; ej. robo, phishing, alta de usuario)
+#   TIPO_TICKET        INCIDENCIA (INC) o REQUERIMIENTO (WO)
+#   DATOS_OBLIGATORIOS descripcion   (los datos base ya se piden siempre)
+#   DIAGNOSTICO_TICKET Se agrega a la descripción del ticket (qué se intentó)
+#   AREA_DESTINO       A quién se deriva. Ej: SOPORTE N2, GESTION DE ACCESOS
+#   NIVEL_SOPORTE      N2 (soporte presencial/equipos) o N3 (accesos/servicios)
+#   CATEGORIA_TICKET   Categoría que verá el analista en el panel
+#   PRIORIDAD_TICKET   Alta / Media / Baja
+#   SOLUCION_INTRO     Frase inicial antes de los pasos
+#   SOLUCION_PASOS     Pasos separados por " | " (se numeran solos)
+#   PREGUNTA_FINAL     Pregunta de cierre (debe pedir respuesta sí / no)
+#   MENSAJE_RESUELTO   Mensaje si el usuario dice que se solucionó
+#   MENSAJE_TICKET     Mensaje final al crear el ticket. Escribe {ticket} donde irá el número.
+#                      Ej: Tu cuenta se vio bloqueada, por lo que se generó un ticket para el
+#                      área de accesos. Se validará y se derivará al área correspondiente.
+#                      Tu número de ticket es: **{ticket}**
+#                      (si no lo pones, el sistema usa un mensaje genérico con el AREA_DESTINO)
+#   PALABRAS_APP       (respaldo) palabras del objeto del problema, separadas por |
+#   PALABRAS_FALLA     (respaldo) palabras de la falla, separadas por |
+#                      Si la IA no reconoce el caso pero el mensaje contiene una palabra de
+#                      PALABRAS_APP Y una de PALABRAS_FALLA, el servidor lo activa igual.
+#                      Escríbelas en minúsculas y SIN tildes ("danad" cubre dañado/dañada).
+#   AVISO_INICIAL      (opcional, casos CREAR_TICKET) consejo corto que se muestra una sola vez
+#                      al identificar el caso, antes de pedir los datos (ej. robo, phishing)
+#   IMAGEN             (opcional) archivo .jpg/.png de esta carpeta que se muestra al usuario
+#
+#   --- GUION PASO A PASO (opcional, solo casos GUIAR_Y_ESCALAR) ---
+#   MODO               PASO_A_PASO  -> el servidor muestra UN paso por mensaje (sin usar la IA) y valida cada respuesta.
+#                      Si no pones esta línea, el caso muestra todos los pasos juntos (como antes).
+#   VALIDA_PASOS       Pregunta sí/no de cada paso, separadas por " | ", en el MISMO orden que SOLUCION_PASOS.
+#                      Una por paso, menos el último (el último usa PREGUNTA_FINAL). Si falta una, se usa
+#                      PREGUNTA_PASO (o "¿Pudiste hacerlo? (sí / no)").
+#   AYUDA_PASOS        Ayuda por paso (misma posición), separada por " | ". Se muestra si el usuario responde "no"
+#                      en ese paso; si vuelve a responder "no" se deriva a ticket con el paso donde se detuvo.
+#   PREGUNTA_PASO      (opcional) pregunta por defecto para los pasos sin VALIDA_PASOS.
+#   CAUSA_PASOS        (opcional, mejora los DESCARTES del ticket) Qué causa revisa cada paso, separadas por " | " en el
+#                      MISMO orden que SOLO SOLUCION_PASOS. Ej: Impresora apagada o sin papel | Cable o red suelta | ...
+#                      El agente de descartes la usa para escribir "causas descartadas" (pasos OK) y "causa probable" (paso
+#                      donde se detuvo el usuario). Si no la pones, el agente deduce la causa del texto de cada paso.
+#   CAUSA              (opcional) Causa más habitual del caso (una línea); la lee el agente de descartes.
+#   Reglas del guion: "sí" avanza; en el último paso "sí" = resuelto y "no" = ticket; cualquier otra respuesta
+#   repite la pregunta del paso; "ya funcionó" en cualquier paso = resuelto; "ticket" deriva; "cancelar" sale.
+#   Los textos no pueden llevar el carácter | (es el separador).
+#
+# ---------------- EJEMPLO (copia desde la línea de guiones) ----------------
+# ----------------------------------------
+# CASO_ID: caso_3_ejemplo_impresora_atascada
+# ETIQUETAS: impresora / atasco / papel atascado / no imprime
+# AREA: SOPORTE DE EQUIPOS
+# SINTOMA: El usuario dice que la impresora tiene papel atascado o muestra error de atasco. NO aplica a impresoras que no aparecen en la red.
+# CAUSA: Papel mal cargado o hoja trabada en el rodillo.
+# SOLUCION: Guiar para retirar el papel; si persiste, ticket a N2.
+# ACCION: GUIAR_Y_ESCALAR
+# TIPO_TICKET: INCIDENCIA
+# DATOS_OBLIGATORIOS: descripcion
+# DIAGNOSTICO_TICKET: usuario siguió la guía para retirar el papel atascado y el problema persiste
+# AREA_DESTINO: SOPORTE N2
+# NIVEL_SOPORTE: N2
+# CATEGORIA_TICKET: IMPRESORA - ATASCO
+# PRIORIDAD_TICKET: Baja
+# SOLUCION_INTRO: Vamos a liberar el papel atascado:
+# SOLUCION_PASOS: Apaga la impresora | Abre la tapa trasera o la bandeja | Retira el papel con cuidado, jalando en el sentido de salida | Cierra y vuelve a encender
+# PREGUNTA_FINAL: ¿Ya imprime con normalidad? (sí / no)
+# MENSAJE_RESUELTO: ¡Listo! Qué bueno que ya imprime.
+# MENSAJE_TICKET: Como la impresora sigue con el atasco, se generó un ticket para soporte N2. Se validará y se derivará al área correspondiente. Tu número de ticket es: **{ticket}**
+# PALABRAS_APP: impresora
+# PALABRAS_FALLA: atasc|atrancad|trabad
+# ----------------------------------------

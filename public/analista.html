@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mesa de Ayuda · Panel del analista</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/tema.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <h1>Panel del analista</h1>
+    <div class="user">
+      <span id="userName">Cargando…</span>
+      <span id="rolTag" class="rol-tag hidden"></span>
+      <button type="button" id="btnTema" class="btn-ico" aria-label="Cambiar tema">🌙</button>
+      <a class="btn-salir" href="index.html">Volver al asistente</a>
+      <button type="button" id="btnSalir" class="btn-salir">Salir</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="summary" id="resumen" aria-live="polite"></div>
+
+  <section class="section">
+    <div class="section-head"><h2>Tickets</h2><span class="hint" id="infoLista"></span></div>
+    <div class="filtros">
+      <select id="fEstado" aria-label="Estado">
+        <option value="Derivado">Derivados (por atender)</option>
+        <option value="__todos">Todos los estados</option>
+        <option value="Abierto">Abiertos</option>
+        <option value="Asignado">Asignados</option>
+        <option value="En progreso">En progreso</option>
+        <option value="Resuelto">Resueltos</option>
+      </select>
+      <select id="fPrioridad" aria-label="Prioridad"><option value="">Toda prioridad</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+      <select id="fNivel" aria-label="Nivel"><option value="">Todo nivel</option><option>N2</option><option>N3</option><option value="__sin">Sin nivel</option></select>
+      <select id="fOrden" aria-label="Orden"><option value="reciente">Más recientes</option><option value="prioridad">Por prioridad</option><option value="sla">Por urgencia de SLA</option></select>
+      <input type="search" id="fBuscar" placeholder="Buscar por código, usuario o texto…" aria-label="Buscar">
+      <label class="chk"><input type="checkbox" id="fVencidos"> Solo SLA vencido</label>
+      <span class="sp"></span>
+      <label class="chk"><input type="checkbox" id="fAuto" checked> Actualizar solo (30 s)</label>
+      <button type="button" class="btn" id="btnActualizar">↻ Actualizar</button>
+      <button type="button" class="btn" id="btnCsv">⬇ Exportar CSV</button>
+    </div>
+    <div class="t-lista" id="lista" aria-live="polite"><p class="hint">Cargando…</p></div>
+  </section>
+</main>
+<script src="assets/comun.js"></script>
+<script src="assets/analista.js"></script>
+</body>
+</html>

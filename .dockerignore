@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+infra
+tests
+*.md
+config.local.php
+config.local.example.php
+.env
+*.log

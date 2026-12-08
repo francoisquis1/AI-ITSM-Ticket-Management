@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mesa de Ayuda</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+  <script src="assets/tema.js"></script>
+</head>
+<body class="con-chat">
+
+<header class="bar">
+  <div class="bar-in">
+    <h1>Mesa de Ayuda</h1>
+    <div class="user">
+      <span id="userName">Cargando…</span>
+      <span id="rolTag" class="rol-tag hidden"></span>
+      <button type="button" id="btnTema" class="btn-ico" aria-label="Cambiar tema">🌙</button>
+      <a class="btn-salir hidden" data-solo-analista href="analista.html">Panel del analista</a>
+      <button type="button" id="btnSalir" class="btn-salir">Salir</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Genera requerimientos o describe una falla y el asistente te guía paso a paso. Si no se resuelve, deja el ticket listo para un analista.</p>
+
+  <div class="summary" id="stats" aria-live="polite">
+    <div class="stat"><b>…</b><span>cargando estadísticas</span></div>
+  </div>
+
+  <section class="section">
+    <div class="section-head"><h2>Solicitudes disponibles</h2><span class="hint">Elige una opción o descríbele el problema al asistente</span></div>
+    <div class="req-grid">
+      <button type="button" class="req-card" data-msg="Quiero solicitar una licencia E1 de Microsoft para mi usuario"><h3>Licencia E1</h3><p>Solicita o cambia una licencia de Microsoft para tu usuario.</p></button>
+      <button type="button" class="req-card" data-msg="Necesito una IP estática para mi equipo"><h3>IP estática</h3><p>Reserva una dirección IP fija para tu equipo o servidor.</p></button>
+      <button type="button" class="req-card" data-msg="Se me bloqueó el doble factor TOTP y necesito desbloquearlo"><h3>Desbloqueo TOTP</h3><p>Restablece el acceso cuando tu doble factor se bloquea.</p></button>
+      <button type="button" class="req-card" data-msg="Necesito reparar Teams u Outlook, no cargan"><h3>Reparar aplicativo</h3><p>Repara Teams, Outlook u otras apps que no cargan.</p></button>
+      <button type="button" class="req-card" data-msg="Necesito restablecer la contraseña de mi cuenta de red"><h3>Restablecer contraseña</h3><p>Genera una nueva contraseña para tu cuenta de red.</p></button>
+      <button type="button" class="req-card" data-msg="Necesito acceso VPN o renovar el que tengo"><h3>Acceso VPN</h3><p>Solicita o renueva tu acceso remoto a la red corporativa.</p></button>
+      <button type="button" class="req-card" data-msg="Quiero registrar un equipo nuevo en el dominio"><h3>Alta de equipo</h3><p>Registra un equipo nuevo en el dominio de la empresa.</p></button>
+      <button type="button" class="req-card" data-msg="Quiero reportar otra falla"><h3>Reportar otra falla</h3><p>Describe cualquier problema no listado aquí.</p></button>
+    </div>
+  </section>
+
+  <section class="section" id="secTickets">
+    <div class="section-head">
+      <h2>Mis solicitudes</h2>
+      <span class="hint">Tus últimos tickets · toca uno para ver el detalle · <button type="button" id="btnRefrescar" class="link-btn">Actualizar</button></span>
+    </div>
+    <div class="tickets">
+      <table>
+        <thead><tr><th>Ticket</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Creado</th><th>Respuesta</th></tr></thead>
+        <tbody id="tbodyTickets"><tr><td class="vacio" colspan="6">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<!-- Chat -->
+<aside class="chat-panel" id="chatPanel" aria-label="Asistente de la mesa de ayuda">
+  <div class="chat-head">
+    <div>
+      <h3>Asistente de Ayuda</h3>
+      <p><span class="dot" id="dotRed"></span><span id="estadoTxt">En línea</span></p>
+    </div>
+    <div class="chat-acciones">
+      <button type="button" class="btn-ico" id="btnNueva" title="Nueva conversación" aria-label="Nueva conversación">＋</button>
+      <button type="button" class="btn-ico" id="btnExportar" title="Descargar la conversación" aria-label="Descargar la conversación">⬇</button>
+      <button type="button" class="btn-ico solo-movil" id="btnCerrarChat" title="Cerrar" aria-label="Cerrar el chat">✕</button>
+    </div>
+  </div>
+  <div id="alerta" class="banner hidden" role="status"></div>
+  <div id="offline" class="banner red hidden" role="alert">Sin conexión a internet. Puedes seguir leyendo; podrás enviar cuando vuelva.</div>
+  <div id="tracker" class="tracker hidden">
+    <div class="tracker-top"><b id="trackerPaso">Paso 1</b><span id="trackerTitulo"></span></div>
+    <div class="tracker-bar"><div class="tracker-fill" id="trackerFill"></div></div>
+  </div>
+
+  <div class="chat-body" id="chatBody" role="log" aria-live="polite" aria-label="Conversación"></div>
+
+  <div class="chips" id="chips" aria-label="Respuestas rápidas"></div>
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    <div class="input-fila">
+      <textarea id="chatInput" rows="1" placeholder="Escribe tu consulta…" aria-label="Escribe tu consulta"></textarea>
+      <button type="button" class="mic hidden" id="btnMic" title="Dictar por voz" aria-label="Dictar por voz" aria-pressed="false">🎤</button>
+      <button type="submit" class="enviar" id="btnEnviar">Enviar</button>
+    </div>
+    <div class="input-pie"><span>Enter envía · Shift+Enter nueva línea</span><span class="cont" id="contador">0 / 2000</span></div>
+  </form>
+</aside>
+<button type="button" class="fab-chat" id="fab" aria-label="Abrir el asistente">💬 Asistente</button>
+
+<script src="assets/comun.js"></script>
+<script src="assets/chat.js"></script>
+</body>
+</html>
